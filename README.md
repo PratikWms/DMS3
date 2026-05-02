@@ -1,33 +1,82 @@
-### Dms
+# DMS (Frappe app)
 
-test
+Frappe app package name: **`dms`**. Install it on a [Frappe bench](https://github.com/frappe/bench) alongside the Frappe framework.
 
-### Installation
+**Repository:** https://github.com/PratikWms/DMS3  
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+**Default branch:** `develop` (use this branch when cloning unless you standardize on `main` later).
+
+---
+
+## Prerequisites
+
+Developers need a working Frappe environment before installing this app:
+
+- **Bench** — follow [Frappe installation](https://frappeframework.com/docs/user/en/installation)
+- **Python** — match the version required by your Frappe release (see `pyproject.toml`: `requires-python`)
+- **MariaDB** (or Postgres, per your Frappe setup), **Redis**, **Node.js** / **yarn** as required by bench
+
+This bench was built with **Frappe v17** (`17.0.0-dev`). Use a compatible Frappe branch when creating a new bench, or align your bench with this app’s Frappe version.
+
+---
+
+## Install on an existing bench
+
+From your bench root (the directory that contains `apps/`, `sites/`, `env/`):
 
 ```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch develop
-bench install-app dms
+# HTTPS
+bench get-app https://github.com/PratikWms/DMS3.git --branch develop
+
+# Or SSH (if your GitHub SSH key is configured)
+# bench get-app git@github.com:PratikWms/DMS3.git --branch develop
+
+bench --site <your-site-name> install-app dms
 ```
 
-### Contributing
+Replace `<your-site-name>` with the site folder name under `sites/`.
 
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+---
+
+## First-time publish (maintainers)
+
+If this folder is the Git repo and GitHub already has an initial commit (e.g. LICENSE only), merge remote history once, then push:
+
+```bash
+cd apps/dms   # or path to this repo root
+
+git remote add origin https://github.com/PratikWms/DMS3.git
+git fetch origin
+git merge origin/main --allow-unrelated-histories   # keep GitHub’s LICENSE if present
+git push -u origin develop
+```
+
+To make **`main`** on GitHub match your code:
+
+```bash
+git push -u origin develop:main
+```
+
+(GitHub → Settings → General → default branch: set to `main` or `develop` as you prefer.)
+
+**Authentication:** use [SSH keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) or a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) for HTTPS.
+
+---
+
+## Contributing
+
+This app uses **pre-commit** for formatting and linting:
 
 ```bash
 cd apps/dms
+pip install pre-commit   # or install via your bench env
 pre-commit install
 ```
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
+Configured tools include **ruff**, **eslint**, **prettier**, and **pyupgrade**.
 
-- ruff
-- eslint
-- prettier
-- pyupgrade
+---
 
-### License
+## License
 
-mit
+MIT — see `license.txt` and the [repository LICENSE](https://github.com/PratikWms/DMS3/blob/main/LICENSE).
